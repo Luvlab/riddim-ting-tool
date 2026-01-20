@@ -1,0 +1,32 @@
+/* CSS Panel Trigger Button - In Header */
+
+.css-panel-trigger {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--secondary);
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.css-panel-trigger:hover {
+  transform: scale(1.05);
+  background: var(--pad-active);
+}
+
+.css-panel-trigger:active {
+  transform: scale(0.95);
+}
+
+.css-panel-trigger svg {
+  transition: transform 0.3s ease;
+}
+
+.css-panel-trigger:hover svg {
+  transform: rotate(45deg);
+}

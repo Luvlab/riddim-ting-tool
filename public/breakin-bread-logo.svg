@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 900" fill="currentColor">
+  <path d="M380 50 L320 80 L280 60 L260 120 L220 160 L200 140 L180 200 L160 280 L180 360 L200 380 L180 420 L200 500 L220 520 L200 560 L240 620 L280 640 L260 680 L320 720 L380 700 L420 720 L500 700 L560 680 L580 720 L640 680 L680 620 L720 560 L700 500 L720 420 L700 380 L720 280 L680 200 L640 160 L600 180 L560 120 L520 80 L460 60 L420 80 Z" fill="none" stroke="currentColor" stroke-width="20"/>
+  <path d="M300 180 L280 300 L300 400 L280 480 L320 560 L400 600 L480 560 L520 480 L500 400 L520 300 L500 180 L400 140 Z" fill="none" stroke="currentColor" stroke-width="16"/>
+  <path d="M340 260 L360 320 L340 380 L380 420 L420 380 L400 320 L420 260 L380 220 Z" fill="none" stroke="currentColor" stroke-width="12"/>
+  <path d="M340 460 L380 500 L420 460 L400 420 L380 440 L360 420 Z" fill="none" stroke="currentColor" stroke-width="12"/>
+  <ellipse cx="410" cy="780" rx="280" ry="80" fill="none" stroke="currentColor" stroke-width="20"/>
+  <ellipse cx="410" cy="780" rx="200" ry="55" fill="none" stroke="currentColor" stroke-width="14"/>
+</svg>

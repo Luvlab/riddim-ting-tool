@@ -1,0 +1,106 @@
+/* MIDI Input Panel Styles - Compact for header */
+
+.midi-input-panel {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: transparent;
+  border-radius: 4px;
+  min-width: auto;
+}
+
+.midi-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.midi-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text, #1a1a1a);
+  letter-spacing: 0.5px;
+}
+
+.midi-status {
+  font-size: 12px;
+  color: #ccc;
+  transition: color 0.2s ease;
+}
+
+.midi-status.connected {
+  color: #22c55e;
+  text-shadow: 0 0 3px #22c55e;
+}
+
+.midi-select {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  padding: 6px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  background: white;
+  color: var(--text, #1a1a1a);
+  cursor: pointer;
+  max-width: 140px;
+}
+
+.midi-select:focus {
+  outline: none;
+  border-color: var(--accent, #2d5a4a);
+}
+
+.midi-not-supported,
+.midi-no-devices {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  color: var(--text-muted, #666);
+  text-align: center;
+  padding: 4px;
+}
+
+.midi-options {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.midi-mode-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: var(--text-muted, #666);
+}
+
+.midi-mode-select {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  padding: 6px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  background: white;
+  color: var(--text, #1a1a1a);
+  cursor: pointer;
+}
+
+.midi-last-note {
+  display: none;
+}
+
+.note-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 7px;
+  color: var(--text-muted, #666);
+}
+
+.note-value {
+  font-family: var(--font-mono, monospace);
+  font-size: 7px;
+  font-weight: 600;
+  color: var(--accent, #2d5a4a);
+  background: rgba(45, 90, 74, 0.1);
+  padding: 1px 3px;
+  border-radius: 2px;
+}

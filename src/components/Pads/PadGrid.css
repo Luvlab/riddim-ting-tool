@@ -1,0 +1,179 @@
+/* PadGrid Component Styles */
+
+.pad-grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: var(--surface, #f5f2eb);
+  border-radius: 6px;
+  outline: none;
+  width: 100%;
+  height: 100%;
+}
+
+.pad-grid-container:focus {
+  box-shadow: inset 0 0 0 1px var(--accent, #2d5a4a);
+}
+
+/* Pad controls header */
+.pad-controls-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  background: var(--background, #e8e4dc);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.pad-fill-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fill-btn,
+.clear-btn {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.15s ease;
+}
+
+.fill-btn {
+  background: var(--accent, #2d5a4a);
+  color: white;
+}
+
+.fill-btn:hover {
+  background: var(--accent-hover, #3d6a5a);
+}
+
+.clear-btn {
+  background: white;
+  color: var(--text, #1a1a1a);
+}
+
+.clear-btn:hover {
+  background: #ffebeb;
+  border-color: #dc3545;
+  color: #dc3545;
+}
+
+.sort-select {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  padding: 6px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  background: white;
+  color: var(--text, #1a1a1a);
+  cursor: pointer;
+}
+
+.sort-select:focus {
+  outline: none;
+  border-color: var(--accent, #2d5a4a);
+}
+
+.pad-stats {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted, #666);
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+/* Drag mode indicator */
+.drag-mode-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  color: var(--text-muted, #666666);
+  padding: 4px 8px;
+  background: var(--background, #e8e4dc);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.key-commands {
+  color: var(--text-muted, #666);
+  letter-spacing: 0.2px;
+}
+
+.current-mode {
+  font-weight: 700;
+  color: var(--accent, #2d5a4a);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* All 4 groups container */
+.all-groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Individual group section */
+.group-section {
+  background: var(--background, #e8e4dc);
+  border-radius: 6px;
+  padding: 6px;
+  border: 1px solid var(--secondary, #d35400);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(211, 84, 0, 0.15);
+  min-height: 0;
+}
+
+.group-header {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--secondary, #d35400);
+  margin-bottom: 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--pad-empty, #d4d0c8);
+}
+
+/* Pad grid within each group - 3x4 grid with equal spacing */
+.pad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 6px; /* Equal gap for rows and columns */
+  flex: 1;
+  min-height: 0;
+  /* Ensure pads maintain aspect ratio within available space */
+  align-content: start;
+}
+
+/* Responsive: 2 columns on smaller screens */
+@media (max-width: 900px) {
+  .all-groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: 1 column on mobile */
+@media (max-width: 500px) {
+  .all-groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

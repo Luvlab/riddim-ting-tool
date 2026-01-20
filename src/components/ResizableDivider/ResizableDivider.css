@@ -1,0 +1,55 @@
+/* Resizable Divider - supports horizontal and vertical orientations */
+.resizable-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+/* Horizontal divider (default) - for left/right split */
+.resizable-divider.horizontal {
+  width: 8px;
+  cursor: col-resize;
+}
+
+/* Vertical divider - for top/bottom split */
+.resizable-divider.vertical {
+  height: 8px;
+  width: 100%;
+  cursor: row-resize;
+}
+
+.resizable-divider:hover .divider-handle {
+  background: var(--secondary, #d35400);
+}
+
+.divider-handle {
+  background: var(--pad-empty, #d4d0c8);
+  border-radius: 2px;
+  transition: background 0.15s ease, width 0.15s ease, height 0.15s ease;
+}
+
+/* Horizontal divider handle (vertical bar) */
+.resizable-divider.horizontal .divider-handle {
+  width: 4px;
+  height: 40px;
+}
+
+.resizable-divider.horizontal:hover .divider-handle,
+.resizable-divider.horizontal:active .divider-handle {
+  height: 60px;
+  background: var(--secondary, #d35400);
+}
+
+/* Vertical divider handle (horizontal bar) */
+.resizable-divider.vertical .divider-handle {
+  width: 40px;
+  height: 4px;
+}
+
+.resizable-divider.vertical:hover .divider-handle,
+.resizable-divider.vertical:active .divider-handle {
+  width: 60px;
+  background: var(--secondary, #d35400);
+}
