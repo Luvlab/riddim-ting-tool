@@ -143,13 +143,19 @@
 
 .group-header {
   font-family: var(--font-mono, monospace);
-  font-size: 10px;
-  font-weight: 700;
+  /* Responsive font size - grows to fill available space */
+  font-size: clamp(14px, 5vw, 60px);
+  font-weight: 900;
   text-align: center;
   color: var(--secondary, #d35400);
-  margin-bottom: 4px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--pad-empty, #d4d0c8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 20px;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 4px rgba(211, 84, 0, 0.2);
 }
 
 /* Pad grid within each group - 3x4 grid with equal spacing */
@@ -157,11 +163,12 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(4, 1fr);
-  gap: 6px; /* Equal gap for rows and columns */
-  flex: 1;
+  gap: var(--pad-gap, 4px); /* Equal gap for rows and columns */
+  flex: 3;
   min-height: 0;
-  /* Ensure pads maintain aspect ratio within available space */
-  align-content: start;
+  /* Keep pads close together */
+  align-content: center;
+  justify-content: center;
 }
 
 /* Responsive: 2 columns on smaller screens */

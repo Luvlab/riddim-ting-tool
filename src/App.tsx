@@ -5,10 +5,11 @@ import { useStore } from './store/useStore';
 import { useKeyboardPads } from './hooks';
 import { PadGrid } from './components/Pads';
 import { Display } from './components/Display';
-import { Library } from './components/Library';
 import { ConnectionPanel, ProjectControls, MidiInputPanel } from './components/Controls';
 import { CssPanel, CssPanelButton } from './components/CssPanel';
-import { ResizableDivider } from './components/ResizableDivider';
+import { TabContainer, TabPanel } from './components/Tabs';
+import { MidiPanel } from './components/MidiPanel';
+import { Mixer } from './components/Mixer';
 import type { Sample, FullPadId } from './types';
 import './App.css';
 
@@ -44,16 +45,15 @@ function App() {
     copySample,
     setDragOperation,
     setPadImage,
+    activeTab,
+    setActiveTab,
   } = useStore();
 
   // Enable keyboard pad triggering
   useKeyboardPads();
 
-  // Resizable split state (pads % of width in bottom row)
-  const [splitPercent, setSplitPercent] = useState(70);
-
-  // Vertical split state (sample editor % of height)
-  const [verticalSplitPercent, setVerticalSplitPercent] = useState(35);
+  // Vertical split state (tab content % of height)
+  const [verticalSplitPercent] = useState(40);
 
   // Initialize demo data and backgrounds from storage
   useEffect(() => {
@@ -208,40 +208,32 @@ function App() {
 
       {/* Main content */}
       <main className="app-main">
-        {/* Sound Edit Window - TOP */}
-        <section
-          className="sound-edit-section"
-          style={{ height: `calc(${verticalSplitPercent}% - 4px)` }}
-        >
-          <Display />
+        {/* Tab content area - TOP */}
+        <section className="tab-section" style={{ height: `calc(${verticalSplitPercent}% - 4px)` }}>
+          <TabContainer activeTab={activeTab} onTabChange={(tab) => setActiveTab(tab)}>
+            <TabPanel id="sampler" activeTab={activeTab}>
+              <Display />
+            </TabPanel>
+            <TabPanel id="midi" activeTab={activeTab}>
+              <MidiPanel />
+            </TabPanel>
+            <TabPanel id="mixer" activeTab={activeTab}>
+              <Mixer />
+            </TabPanel>
+          </TabContainer>
         </section>
 
-        {/* Vertical divider between sample editor and bottom sections */}
-        <ResizableDivider
-          onResize={setVerticalSplitPercent}
-          initialPercent={verticalSplitPercent}
-          orientation="vertical"
-          containerSelector=".app-main"
-          minPercent={15}
-          maxPercent={50}
-        />
+        {/* Divider */}
+        <div className="section-divider" />
 
-        {/* Bottom row: Pad + Library side by side with resizable divider */}
+        {/* Bottom row: Pads always visible */}
         <div className="bottom-row" style={{ height: `calc(${100 - verticalSplitPercent}% - 4px)` }}>
-          {/* Device section - left */}
+          {/* Device section - pads */}
           <section
             className={`device-section layout-${cssPanel.layoutPosition}`}
-            style={{ width: `calc(${splitPercent}% - 4px)` }}
+            style={{ width: '100%' }}
           >
             <PadGrid />
-          </section>
-
-          {/* Resizable divider */}
-          <ResizableDivider onResize={setSplitPercent} initialPercent={splitPercent} />
-
-          {/* Library section - right */}
-          <section className="library-section" style={{ width: `calc(${100 - splitPercent}% - 4px)` }}>
-            <Library />
           </section>
         </div>
       </main>

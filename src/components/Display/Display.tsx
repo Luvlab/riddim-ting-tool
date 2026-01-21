@@ -140,15 +140,13 @@ export function Display() {
   };
 
   const handleInSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const step = e.shiftKey ? 0.001 : 0.01;
     const value = parseFloat(e.target.value);
-    setInPoint(Math.round(value / step) * step);
+    setInPoint(value);
   };
 
   const handleOutSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const step = e.shiftKey ? 0.001 : 0.01;
     const value = parseFloat(e.target.value);
-    setOutPoint(Math.round(value / step) * step);
+    setOutPoint(value);
   };
 
   return (

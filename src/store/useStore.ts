@@ -16,6 +16,41 @@ import type {
   PadBackground,
   PadImageAsset
 } from '../types';
+
+// MIDI types
+export interface MidiDevice {
+  id: string;
+  name: string;
+  manufacturer: string;
+  type: 'input' | 'output';
+}
+
+export interface MidiLogEntry {
+  timestamp: number;
+  direction: 'in' | 'out';
+  type: string;
+  channel: number;
+  note?: number;
+  velocity?: number;
+  value?: number;
+  deviceName: string;
+}
+
+// Mixer types
+export interface ChannelState {
+  volume: number;
+  pan: number;
+  mute: boolean;
+  solo: boolean;
+  eqLow: number;
+  eqHigh: number;
+}
+
+export interface MixerState {
+  channels: Record<FullPadId, ChannelState>;
+  masterVolume: number;
+  masterPan: number;
+}
 import { GROUP_IDS, PAD_NUMBERS, createPadId } from '../types';
 import {
   createProjectFile,
@@ -125,6 +160,33 @@ interface AppState {
   saveProjectAs: () => Promise<void>;
   loadProject: () => Promise<void>;
   newProject: () => void;
+
+  // MIDI devices and logging
+  midiDevices: MidiDevice[];
+  activeDeviceIds: string[];
+  midiLog: MidiLogEntry[];
+  setMidiDevices: (devices: MidiDevice[]) => void;
+  toggleMidiDevice: (deviceId: string) => void;
+  addMidiLogEntry: (entry: MidiLogEntry) => void;
+  clearMidiLog: () => void;
+
+  // Mixer
+  mixer: MixerState;
+  setChannelVolume: (padId: FullPadId, volume: number) => void;
+  setChannelPan: (padId: FullPadId, pan: number) => void;
+  toggleChannelMute: (padId: FullPadId) => void;
+  toggleChannelSolo: (padId: FullPadId) => void;
+  setChannelEq: (padId: FullPadId, band: 'low' | 'high', value: number) => void;
+  setMasterVolume: (volume: number) => void;
+  setMasterPan: (pan: number) => void;
+
+  // Active tab
+  activeTab: 'sampler' | 'midi' | 'mixer';
+  setActiveTab: (tab: 'sampler' | 'midi' | 'mixer') => void;
+
+  // Pad display mode
+  padDisplayMode: 4 | 12 | 24 | 36 | 48;
+  setPadDisplayMode: (mode: 4 | 12 | 24 | 36 | 48) => void;
 }
 
 // Helper to get pad from groups
@@ -894,6 +956,119 @@ export const useStore = create<AppState>()(
         });
         saveProjectName('Untitled Project');
       },
+
+      // MIDI devices and logging
+      midiDevices: [],
+      activeDeviceIds: [],
+      midiLog: [],
+
+      setMidiDevices: (devices) => set({ midiDevices: devices }),
+
+      toggleMidiDevice: (deviceId) => set((state) => {
+        const isActive = state.activeDeviceIds.includes(deviceId);
+        return {
+          activeDeviceIds: isActive
+            ? state.activeDeviceIds.filter(id => id !== deviceId)
+            : [...state.activeDeviceIds, deviceId]
+        };
+      }),
+
+      addMidiLogEntry: (entry) => set((state) => ({
+        midiLog: [...state.midiLog.slice(-499), entry] // Keep last 500 entries
+      })),
+
+      clearMidiLog: () => set({ midiLog: [] }),
+
+      // Mixer
+      mixer: {
+        channels: {} as Record<FullPadId, ChannelState>,
+        masterVolume: 0.8,
+        masterPan: 0,
+      },
+
+      setChannelVolume: (padId, volume) => set((state) => ({
+        mixer: {
+          ...state.mixer,
+          channels: {
+            ...state.mixer.channels,
+            [padId]: {
+              ...(state.mixer.channels[padId] || { volume: 0.8, pan: 0, mute: false, solo: false, eqLow: 0, eqHigh: 0 }),
+              volume,
+            },
+          },
+        },
+      })),
+
+      setChannelPan: (padId, pan) => set((state) => ({
+        mixer: {
+          ...state.mixer,
+          channels: {
+            ...state.mixer.channels,
+            [padId]: {
+              ...(state.mixer.channels[padId] || { volume: 0.8, pan: 0, mute: false, solo: false, eqLow: 0, eqHigh: 0 }),
+              pan,
+            },
+          },
+        },
+      })),
+
+      toggleChannelMute: (padId) => set((state) => {
+        const current = state.mixer.channels[padId] || { volume: 0.8, pan: 0, mute: false, solo: false, eqLow: 0, eqHigh: 0 };
+        return {
+          mixer: {
+            ...state.mixer,
+            channels: {
+              ...state.mixer.channels,
+              [padId]: { ...current, mute: !current.mute },
+            },
+          },
+        };
+      }),
+
+      toggleChannelSolo: (padId) => set((state) => {
+        const current = state.mixer.channels[padId] || { volume: 0.8, pan: 0, mute: false, solo: false, eqLow: 0, eqHigh: 0 };
+        return {
+          mixer: {
+            ...state.mixer,
+            channels: {
+              ...state.mixer.channels,
+              [padId]: { ...current, solo: !current.solo },
+            },
+          },
+        };
+      }),
+
+      setChannelEq: (padId, band, value) => set((state) => {
+        const current = state.mixer.channels[padId] || { volume: 0.8, pan: 0, mute: false, solo: false, eqLow: 0, eqHigh: 0 };
+        return {
+          mixer: {
+            ...state.mixer,
+            channels: {
+              ...state.mixer.channels,
+              [padId]: {
+                ...current,
+                [band === 'low' ? 'eqLow' : 'eqHigh']: value,
+              },
+            },
+          },
+        };
+      }),
+
+      setMasterVolume: (volume) => set((state) => ({
+        mixer: { ...state.mixer, masterVolume: volume },
+      })),
+
+      setMasterPan: (pan) => set((state) => ({
+        mixer: { ...state.mixer, masterPan: pan },
+      })),
+
+      // Active tab
+      activeTab: 'sampler',
+      setActiveTab: (tab) => set({ activeTab: tab }),
+
+      // Pad display mode
+      padDisplayMode: 48,
+      setPadDisplayMode: (mode) => set({ padDisplayMode: mode }),
     }),
     { name: 'RiddimTingStore' }
   )

@@ -7,7 +7,8 @@
   border-radius: 4px;
   border: 1px solid rgba(0, 0, 0, 0.15);
   cursor: grab;
-  transition: all 0.1s ease;
+  /* Use specific transitions instead of 'all' to prevent flicker */
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -20,10 +21,15 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
   min-width: 0;
   min-height: 0;
+  /* GPU acceleration to prevent rendering glitches */
+  transform: translateZ(0);
+  will-change: transform;
+  /* Contain layout to prevent reflows */
+  contain: layout style;
 }
 
 .pad:hover {
-  transform: scale(1.05);
+  transform: translateZ(0) scale(1.02);
   box-shadow:
     0 4px 8px rgba(0, 0, 0, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
@@ -32,7 +38,7 @@
 
 .pad:active {
   cursor: grabbing;
-  transform: scale(0.95);
+  transform: translateZ(0) scale(0.98);
 }
 
 .pad.selected {
@@ -187,15 +193,15 @@
   z-index: 5;
 }
 
-/* Playing animation */
+/* Playing animation - use translateZ to maintain GPU layer */
 .pad.playing {
   animation: pad-pulse 0.15s ease-out;
 }
 
 @keyframes pad-pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(0.92); }
-  100% { transform: scale(1); }
+  0% { transform: translateZ(0) scale(1); }
+  50% { transform: translateZ(0) scale(0.95); }
+  100% { transform: translateZ(0) scale(1); }
 }
 
 /* Responsive adjustments */

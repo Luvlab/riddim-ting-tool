@@ -1,0 +1,248 @@
+.midi-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 8px;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background: var(--background);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--secondary);
+}
+
+.device-count {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* Device List */
+.midi-devices-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.midi-device-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.midi-device-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--background);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.midi-device-item:hover {
+  background: var(--surface);
+}
+
+.midi-device-item input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--secondary);
+}
+
+.device-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.device-name {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.device-manufacturer {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-muted);
+}
+
+.device-type {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.device-type.input {
+  background: rgba(39, 174, 96, 0.2);
+  color: #27ae60;
+}
+
+.device-type.output {
+  background: rgba(52, 152, 219, 0.2);
+  color: #3498db;
+}
+
+.no-devices {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 16px;
+}
+
+/* MIDI Log */
+.midi-log-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-height: 0;
+}
+
+.clear-log-btn {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  padding: 2px 8px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--text-muted);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.clear-log-btn:hover {
+  background: var(--text-muted);
+  color: var(--surface);
+}
+
+.midi-log {
+  flex: 1;
+  overflow-y: auto;
+  background: #1a1a1a;
+  border-radius: 4px;
+  padding: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.log-empty {
+  color: #666;
+  text-align: center;
+  padding: 20px;
+}
+
+.log-entry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+.log-entry.midi-in {
+  background: rgba(39, 174, 96, 0.1);
+}
+
+.log-entry.midi-out {
+  background: rgba(52, 152, 219, 0.1);
+}
+
+.log-time {
+  color: #666;
+  font-size: 8px;
+}
+
+.log-direction {
+  font-weight: bold;
+  width: 10px;
+}
+
+.log-direction.in {
+  color: #27ae60;
+}
+
+.log-direction.out {
+  color: #3498db;
+}
+
+.log-type {
+  color: #f39c12;
+  font-weight: 600;
+  min-width: 50px;
+}
+
+.log-channel {
+  color: #9b59b6;
+  min-width: 30px;
+}
+
+.log-note {
+  color: #e74c3c;
+  min-width: 30px;
+}
+
+.log-velocity,
+.log-value {
+  color: #3498db;
+  min-width: 30px;
+}
+
+.log-device {
+  color: #666;
+  font-size: 8px;
+  margin-left: auto;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Scrollbar styling */
+.midi-log::-webkit-scrollbar {
+  width: 6px;
+}
+
+.midi-log::-webkit-scrollbar-track {
+  background: #2a2a2a;
+  border-radius: 3px;
+}
+
+.midi-log::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+.midi-log::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
